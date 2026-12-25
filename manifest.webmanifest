@@ -1,0 +1,10 @@
+{
+  "name": "ANIFLARE AI STUDIO",
+  "short_name": "ANIFLARE",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0b0812",
+  "theme_color": "#100b1d",
+  "description": "Personal anime creation workspace",
+  "icons": []
+}

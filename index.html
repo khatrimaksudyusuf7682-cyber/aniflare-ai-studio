@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b1d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<title>ANIFLARE AI STUDIO</title>
+</head>
+<body>
+<header><div class="mark">✦</div><div><h1>ANIFLARE <span>AI STUDIO</span></h1><p>PERSONAL ANIME CREATION STUDIO</p></div></header>
+<main>
+<section class="hero"><p class="eyebrow">YOUR CREATIVE WORKSPACE</p><h2>Turn your anime ideas<br><em>into stories.</em></h2><p class="muted">Create scenes, organize characters, and prepare video prompts in one place.</p><button id="sample">Load THE RED MOON sample</button></section>
+<section class="grid">
+<article><div class="ico">▧</div><h3>Image to Video</h3><p>Prepare a motion prompt from your scene image.</p><input id="image" type="file" accept="image/*"><div id="preview"></div></article>
+<article><div class="ico">✎</div><h3>Text to Video</h3><p>Write a scene idea and save its generation prompt.</p><textarea id="prompt" placeholder="Describe your anime scene..."></textarea><button id="savePrompt">Save scene brief</button></article>
+<article><div class="ico">♫</div><h3>Dialogue & Voice</h3><p>Draft Hindi or English character dialogue.</p><textarea id="dialogue" placeholder="Character name: Dialogue..."></textarea><button id="saveDialogue">Save dialogue</button></article>
+<article><div class="ico">♙</div><h3>Character Library</h3><p>Keep character details consistent.</p><textarea id="characters" placeholder="Name, appearance, outfit, personality..."></textarea><button id="saveCharacters">Save characters</button></article>
+</section>
+<section class="saved"><h2>Project Notes</h2><div id="notes" class="notes">Your saved notes will appear here.</div></section>
+</main>
+<footer>ANIFLARE STUDIOS · Personal project</footer>
+<script src="app.js"></script>
+</body></html>
