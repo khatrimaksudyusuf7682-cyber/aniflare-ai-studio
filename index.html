@@ -32,7 +32,7 @@
 <section class="voice-panel" aria-labelledby="voice-title">
   <p class="eyebrow">PHASE 2 · VOICE STUDIO</p>
   <h2 id="voice-title">Character Dialogue Preview</h2>
-  <p class="muted">Aarav, Rehan ya Kabir ka dialogue type karke phone ki available voice mein suno.</p>
+  <p class="muted">Har character ke liye alag speaking style (pitch aur speed) set hai. Asli voice phone ke installed TTS voice par depend karegi.</p>
   <div class="voice-controls">
     <div><label for="voiceCharacter">Character</label>
       <select id="voiceCharacter"><option>Aarav</option><option>Rehan</option><option>Kabir</option></select>
@@ -41,6 +41,7 @@
       <select id="voiceLanguage"><option value="hi-IN">Hindi</option><option value="en-IN">English (India)</option><option value="en-US">English (US)</option></select>
     </div>
   </div>
+  <p class="voice-note"><strong>Voice styles:</strong> Aarav — calm/confident · Rehan — energetic · Kabir — deep/serious. Ye pitch aur speed ke differences hain, alag AI voices nahi.</p>
   <label for="voiceText">Dialogue</label>
   <textarea id="voiceText" rows="3" placeholder="Yahan character ka dialogue likho..."></textarea>
   <div class="voice-actions">
@@ -49,7 +50,7 @@
     <button id="copyVoiceToDialogue" type="button">Add to Dialogue Box</button>
   </div>
   <p id="voiceStatus" class="voice-status" role="status">Ready. Voice phone/browser ke installed speech options par depend karegi.</p>
-  <p class="voice-note">Note: Ye device voice preview hai — AI voice model nahi. Iske liye API ya payment nahi chahiye, lekin voice/language phone par available honi chahiye. Audio MP3 ke roop mein save nahi hota.</p>
+  <p class="voice-note">Note: Ye device voice preview hai — AI voice model nahi. Aarav, Rehan aur Kabir ke pitch/speed styles alag hain, lekin voice ka base phone ke installed TTS voice par depend karta hai. Audio MP3 ke roop mein save nahi hota.</p>
 </section>
 
 <section class="saved"><h2>Project Notes</h2><div id="notes" class="notes">Your saved notes will appear here.</div></section>

@@ -44,7 +44,14 @@ $('image').onchange = event => {
   $('preview').appendChild(image);
 };
 
-// Device/browser speech preview. This does not create or download an audio file.
+// Character voice profiles: distinct speaking styles using the phone's TTS voice.
+const VOICE_PROFILES = {
+  Aarav: { pitch: 0.88, rate: 0.92, style: 'Calm and confident' },
+  Rehan: { pitch: 1.12, rate: 1.08, style: 'Bright and energetic' },
+  Kabir: { pitch: 0.72, rate: 0.86, style: 'Deep and serious' }
+};
+
+// Device/browser speech preview. It does not create or download an audio file.
 function previewDeviceVoice() {
   const text = $('voiceText').value.trim();
   const status = $('voiceStatus');
@@ -56,19 +63,28 @@ function previewDeviceVoice() {
     status.textContent = 'Is browser mein speech preview supported nahi hai.';
     return;
   }
+
   window.speechSynthesis.cancel();
+  const character = $('voiceCharacter').value;
+  const profile = VOICE_PROFILES[character] || VOICE_PROFILES.Aarav;
   const utterance = new SpeechSynthesisUtterance(text);
   const lang = $('voiceLanguage').value;
   utterance.lang = lang;
+
   const voices = window.speechSynthesis.getVoices();
   const matching = voices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
-    || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0,2).toLowerCase()));
+    || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
   if (matching) utterance.voice = matching;
-  utterance.rate = 1;
-  utterance.pitch = 1;
-  utterance.onstart = () => { status.textContent = $('voiceCharacter').value + ' ka dialogue play ho raha hai.'; };
-  utterance.onend = () => { status.textContent = 'Preview complete.'; };
-  utterance.onerror = () => { status.textContent = 'Voice preview nahi chal paya. Phone ki text-to-speech settings check karo.'; };
+
+  utterance.rate = profile.rate;
+  utterance.pitch = profile.pitch;
+  utterance.onstart = () => {
+    status.textContent = character + ' — ' + profile.style + ' voice style play ho rahi hai.';
+  };
+  utterance.onend = () => { status.textContent = character + ' preview complete.'; };
+  utterance.onerror = () => {
+    status.textContent = 'Voice preview nahi chal paya. Phone ki text-to-speech settings check karo.';
+  };
   window.speechSynthesis.speak(utterance);
 }
 $('previewVoice').onclick = previewDeviceVoice;
